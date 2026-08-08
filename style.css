@@ -1,0 +1,1030 @@
+/* ==========================================================================
+   Workshop Olho Clínico® — style.css
+   ========================================================================== */
+
+:root {
+  --bg: #f5f3f2;
+  --white: #ffffff;
+  --blue: #044c78;
+  --ink: #16232c;
+  --blue-2: #53646d;
+  --copy: #28363e;
+  --line: #cbd3d9;
+  --maxw: 1360px;
+  --pad: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Manrope", system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+  margin: 0;
+}
+
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue-2);
+  margin: 0;
+}
+
+.eyebrow.blue {
+  color: var(--blue);
+}
+
+.eyebrow.light {
+  color: var(--line);
+}
+
+.rule {
+  height: 1px;
+  width: 100%;
+  background: var(--line);
+  transform-origin: left;
+  margin: 40px 0 0;
+}
+
+.body {
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 620px;
+  color: var(--copy);
+  margin: 0;
+}
+
+.body.strong {
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.hl {
+  color: var(--blue);
+}
+
+h3.ink {
+  color: var(--ink) !important;
+}
+
+.eye-mark {
+  width: auto;
+  height: 0.95em;
+  color: var(--blue);
+}
+
+.brand-eye {
+  height: 15px;
+  margin-right: 4px;
+}
+
+.price-sub {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--blue-2);
+}
+
+.oferta .price-sub {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.small {
+  font-size: 14px;
+  color: var(--blue-2);
+  margin: 24px 0 0;
+}
+
+.tag-line {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue-2);
+  margin: 8px 0 0;
+}
+
+.num {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--blue-2);
+}
+
+/* Buttons ---------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 0 32px;
+  border-radius: 10px;
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn .arrow {
+  transition: transform 0.25s ease;
+}
+
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: #033a5c;
+}
+
+.btn-invert {
+  background: #fff;
+  color: var(--blue);
+  min-height: 58px;
+  padding: 0 32px;
+}
+
+.btn-invert:hover {
+  transform: translateY(-2px);
+  background: var(--bg);
+}
+
+.btn-sm {
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 13px;
+}
+
+.btn-lg {
+  min-height: 58px;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-2);
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--blue);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ============================== HEADER ================================== */
+#header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  padding: 24px 0;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+#header.scrolled {
+  padding: 12px 0;
+  background: rgba(245, 243, 242, 0.95);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(2px);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.brand-name {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reg {
+  font-size: 10px;
+  color: var(--blue-2);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-desktop {
+  display: flex;
+  gap: 28px;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.mobile-menu.open {
+  display: flex;
+}
+
+/* =============================== HERO =================================== */
+.hero {
+  padding-top: 110px;
+  padding-bottom: 64px;
+}
+
+@media (min-width: 1100px) {
+  .hero {
+    min-height: 100svh;
+    padding-top: 60px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+  width: 100%;
+}
+
+@media (min-width: 1100px) {
+  .hero-grid {
+    grid-template-columns: 56fr 44fr;
+    gap: 64px;
+  }
+}
+
+.hero-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+  letter-spacing: 0.18em;
+  color: var(--blue);
+  margin-top: 24px;
+}
+
+.hero-title {
+  font-size: clamp(40px, 5.7vw, 92px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin-top: 18px;
+}
+
+@media (min-width: 1100px) {
+  .hero-title {
+    font-size: clamp(64px, 5.7vw, 92px);
+    line-height: 0.9;
+  }
+}
+
+.hero-title .accent {
+  color: var(--blue);
+  box-shadow: inset 0 -0.08em 0 var(--line);
+}
+
+.lead {
+  max-width: 600px;
+  margin: 24px 0 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--copy);
+}
+
+.lead strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Faixa informativa do hero */
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 620px;
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-meta li {
+  padding: 16px 16px 16px 0;
+}
+
+.hero-meta li:nth-child(2),
+.hero-meta li:nth-child(4) {
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+
+.hero-meta li:nth-child(1),
+.hero-meta li:nth-child(2) {
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 640px) {
+  .hero-meta {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero-meta li:nth-child(1),
+  .hero-meta li:nth-child(2) {
+    border-bottom: 0;
+  }
+
+  .hero-meta li:nth-child(3) {
+    border-left: 1px solid var(--line);
+    padding-left: 16px;
+  }
+}
+
+.hero-meta-big {
+  display: block;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--blue);
+}
+
+.hero-meta-small {
+  display: block;
+  margin-top: 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue-2);
+}
+
+.meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.meta-line li+li::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  background: var(--line);
+  margin-right: 20px;
+  vertical-align: middle;
+}
+
+.hero-cta {
+  margin-top: 28px;
+}
+
+.hero-cta .tag-line {
+  margin-top: 12px;
+}
+
+.hero-cta .small {
+  margin-top: 12px;
+  max-width: 28rem;
+}
+
+.hero-visual {
+  position: relative;
+  border-left: 1px solid var(--line);
+}
+
+#eye-canvas {
+  height: 520px;
+  width: 100%;
+}
+
+/* ============================= PROBLEMA ================================= */
+.problema {
+  background: var(--white);
+  padding: 104px 0;
+}
+
+.split-40-60 {
+  display: grid;
+  grid-template-columns: 40fr 60fr;
+  gap: 40px;
+}
+
+.split-45-55 {
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  gap: 32px;
+}
+
+.split-50-50 {
+  display: grid;
+  grid-template-columns: 50fr 50fr;
+  gap: 40px;
+}
+
+.split-55-45 {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 48px;
+}
+
+.top-gap {
+  margin-top: 24px;
+}
+
+.problema h2 {
+  font-size: clamp(32px, 4.5vw, 56px);
+  margin-top: 24px;
+}
+
+.stack>*+* {
+  margin-top: 24px;
+}
+
+.align-end {
+  align-self: end;
+  max-width: 36rem;
+}
+
+#decisao {
+  margin-top: 128px;
+}
+
+#decisao .rule {
+  margin-top: 32px;
+}
+
+.decision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  padding-top: 40px;
+}
+
+.decision-grid>div+div {
+  border-left: 1px solid var(--line);
+  padding-left: 40px;
+}
+
+.step-num {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--line);
+  display: block;
+}
+
+.decision-grid h3 {
+  font-size: 32px;
+  line-height: 1;
+  color: var(--blue);
+  margin-top: 14px;
+}
+
+.decision-grid .critical h3 {
+  font-size: 38px;
+  color: var(--ink);
+}
+
+.decision-grid .critical .step-num {
+  color: var(--blue);
+}
+
+.decision-grid p {
+  max-width: 20rem;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--blue-2);
+}
+
+/* ============================= CONTEÚDO ================================= */
+.conteudo {
+  background: var(--bg);
+  padding: 120px 0;
+}
+
+h2.xl {
+  font-size: clamp(32px, 5vw, 64px);
+}
+
+h2.xxl {
+  font-size: clamp(36px, 6vw, 80px);
+}
+
+h3.lg {
+  font-size: clamp(28px, 4.5vw, 56px);
+}
+
+.list-editorial {
+  margin-top: 80px;
+  border-top: 1px solid var(--line);
+}
+
+.list-row {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 32px;
+  align-items: baseline;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.list-row .num {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+}
+
+.list-row h3 {
+  font-size: 26px;
+  color: var(--blue);
+}
+
+.list-row p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--blue-2);
+}
+
+.destaque {
+  margin-top: 96px;
+}
+
+.timeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.timeline li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.timeline .display {
+  font-size: 22px;
+  color: var(--blue);
+}
+
+.timeline i {
+  color: var(--line);
+  font-style: normal;
+}
+
+/* ============================== OFERTA ================================== */
+.oferta {
+  background: var(--blue);
+  color: #fff;
+  padding: 112px 0;
+}
+
+.oferta h2,
+.oferta h3 {
+  color: #fff;
+}
+
+.muted-light {
+  color: var(--line);
+}
+
+.included {
+  display: grid;
+  grid-template-columns: 40fr 60fr;
+  gap: 64px;
+  margin-top: 80px;
+  padding-top: 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.included h3 {
+  font-size: 30px;
+  margin-top: 20px;
+}
+
+.materials {
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  padding-left: 64px;
+}
+
+.materials ul {
+  margin-top: 24px;
+}
+
+.materials li {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.price-box {
+  margin-top: 112px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 56px;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 40px;
+  align-items: end;
+}
+
+.offer-title {
+  font-size: clamp(26px, 3.4vw, 42px);
+  margin-top: 20px;
+}
+
+.price-right {
+  text-align: right;
+}
+
+.price {
+  font-size: clamp(56px, 8vw, 88px);
+  line-height: 0.85;
+  margin: 8px 0 0;
+}
+
+.price.blue {
+  color: var(--blue);
+}
+
+.price-box .btn {
+  margin-top: 40px;
+}
+
+/* ============================== VANESSA ================================= */
+.vanessa {
+  background: var(--bg);
+  padding: 112px 0;
+}
+
+.vanessa-grid {
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.photo {
+  position: relative;
+  margin: 0;
+}
+
+.photo img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+  width: 100%;
+}
+
+.photo::before,
+.photo::after {
+  content: "";
+  position: absolute;
+  width: 96px;
+  height: 96px;
+}
+
+.photo::before {
+  top: -16px;
+  left: -16px;
+  border-top: 1px solid var(--blue);
+  border-left: 1px solid var(--blue);
+}
+
+.photo::after {
+  bottom: -16px;
+  right: -16px;
+  border-bottom: 1px solid var(--blue);
+  border-right: 1px solid var(--blue);
+}
+
+.vanessa h2 {
+  font-size: clamp(32px, 4.5vw, 56px);
+  margin-top: 24px;
+}
+
+.vanessa .body {
+  margin-top: 24px;
+  max-width: 36rem;
+}
+
+.pillars {
+  margin-top: 24px;
+}
+
+.pillars li {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.pillars .display {
+  font-size: 22px;
+  color: var(--blue);
+}
+
+.fechamento {
+  margin-top: 176px;
+  padding-top: 128px;
+  border-top: 1px solid var(--line);
+}
+
+.fechamento .body {
+  margin-top: 32px;
+  max-width: 36rem;
+}
+
+.final-cta {
+  border-left: 1px solid var(--line);
+  padding-left: 64px;
+}
+
+.final-cta .price {
+  margin-top: 32px;
+}
+
+.final-cta .btn {
+  margin-top: 40px;
+}
+
+/* =============================== FOOTER ================================= */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 40px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-2);
+}
+
+/* ============================= RESPONSIVE =============================== */
+@media (min-width: 1025px) {
+  .container {
+    padding: 0 48px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 32px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .hero-grid,
+  .vanessa-grid,
+  .included,
+  .split-40-60,
+  .split-45-55,
+  .split-50-50,
+  .split-55-45,
+  .price-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .materials,
+  .final-cta {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .price-right {
+    text-align: left;
+  }
+
+  .decision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .decision-grid>div+div {
+    border-left: 0;
+    padding-left: 16px;
+    border-left: 1px solid var(--line);
+  }
+
+  #eye-canvas {
+    height: 300px;
+    opacity: 0.85;
+  }
+
+  .hero-visual {
+    border-left: 0;
+    order: 9;
+  }
+
+  .list-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .problema,
+  .conteudo,
+  .oferta,
+  .vanessa {
+    padding: 72px 0;
+  }
+
+  .decision-grid>div {
+    border-left: 1px solid var(--line);
+    padding-left: 16px;
+  }
+
+  .price-box {
+    padding: 32px;
+    margin-top: 72px;
+  }
+
+  .timeline {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timeline i {
+    display: none;
+  }
+
+  .timeline li {
+    border-left: 1px solid var(--line);
+    padding-left: 16px;
+  }
+
+  .fechamento {
+    margin-top: 112px;
+    padding-top: 88px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .btn,
+  .btn-lg,
+  .btn-invert {
+    width: 100%;
+    min-height: 56px;
+    padding: 0 20px;
+  }
+
+  .btn-sm {
+    display: none;
+  }
+
+  #eye-canvas {
+    height: 260px;
+  }
+
+  .photo::before,
+  .photo::after {
+    display: none;
+  }
+}
